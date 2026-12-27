@@ -26,7 +26,7 @@ public final class BountyMenu {
     }
 
     public void open(Player player, int page) {
-        int rows = Math.max(1, Math.min(6, plugin.getConfig().getInt("settings.gui.rows", 6)));
+        int rows = Math.max(3, Math.min(6, plugin.getConfig().getInt("settings.gui.rows", 6)));
         int size = rows * 9;
         String title = plugin.color(plugin.getConfig().getString("settings.gui.title", "&8Bounties"));
         Inventory inventory = Bukkit.createInventory(null, size, title);
