@@ -29,6 +29,7 @@ public final class VSBountyPlugin extends JavaPlugin {
         getCommand("bounty").setExecutor(command);
         getCommand("bounty").setTabCompleter(command);
         Bukkit.getPluginManager().registerEvents(new BountyListener(this, bountyManager), this);
+        Bukkit.getPluginManager().registerEvents(new studio.veyl.vsbounty.listener.MenuListener(this), this);
         getLogger().info("VSBounty enabled.");
     }
 
@@ -50,9 +51,16 @@ public final class VSBountyPlugin extends JavaPlugin {
     }
 
     public String color(String input) {
-        return org.bukkit.ChatColor.translateAlternateColorCodes('&',
-                net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer.legacyAmpersand()
-                        .serialize(net.kyori.adventure.text.minimessage.MiniMessage.miniMessage().deserialize(input)));
+        java.util.regex.Matcher matcher = java.util.regex.Pattern.compile("&#([A-Fa-f0-9]{6})").matcher(input);
+        StringBuffer converted = new StringBuffer();
+        while (matcher.find()) {
+            String hex = matcher.group(1);
+            StringBuilder legacyHex = new StringBuilder("§x");
+            for (char character : hex.toCharArray()) legacyHex.append('§').append(character);
+            matcher.appendReplacement(converted, java.util.regex.Matcher.quoteReplacement(legacyHex.toString()));
+        }
+        matcher.appendTail(converted);
+        return org.bukkit.ChatColor.translateAlternateColorCodes('&', converted.toString());
     }
 
     public String formatAmount(double amount) {
