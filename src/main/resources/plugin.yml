@@ -1,0 +1,19 @@
+name: VSBounty
+version: 1.0.0
+main: studio.veyl.vsbounty.VSBountyPlugin
+api-version: '1.21.11'
+author: Veyl Studio
+description: Configurable player bounty system.
+depend: [Vault]
+commands:
+  bounty:
+    description: View and manage player bounties.
+    usage: /bounty [add <player> <amount>|reload]
+    aliases: [bounties]
+permissions:
+  vsbounty.use:
+    description: Allows viewing and placing bounties.
+    default: true
+  vsbounty.reload:
+    description: Allows reloading VSBounty configuration.
+    default: op
