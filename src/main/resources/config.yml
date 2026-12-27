@@ -1,0 +1,30 @@
+settings:
+  minimum-bounty: 10.0
+  currency-symbol: "$"
+  gui:
+    title: "&8Bounties"
+    rows: 6
+    filler-material: GRAY_STAINED_GLASS_PANE
+    head-name: "&c%player%"
+    head-lore:
+      - "&7A bounty has been placed on this player."
+      - "&f"
+      - "&#71F521Bounty: &c%amount%"
+      - "&f"
+      - "&eEliminate this player to claim the reward."
+  messages:
+    prefix: "&#55C7FF&lVSBOUNTY &8» "
+    no-permission: "&cYou don't have permission to do that."
+    usage: "&7Usage: &f/bounty &7or &f/bounty add <player> <amount>"
+    player-only: "&cOnly players can use this command."
+    player-not-found: "&cThat player could not be found."
+    self-bounty: "&cYou cannot place a bounty on yourself."
+    invalid-amount: "&cEnter a valid positive amount."
+    minimum-bounty: "&cThe minimum bounty is &f%amount%&c."
+    insufficient-funds: "&cYou don't have enough money."
+    bounty-placed: "&e%creator% &fplaced a &a%amount% &fbounty on &c%target%&f!"
+    bounty-claimed: "&e%claimer% &fclaimed &c%target%&f's bounty worth &a%amount%&f!"
+    no-bounty: "&7That player has no active bounty."
+    reload: "&aConfiguration reloaded."
+    economy-unavailable: "&cThe economy service is unavailable."
+    bounty-added-self: "&aYou placed a bounty of &f%amount% &aon &f%target%&a."
