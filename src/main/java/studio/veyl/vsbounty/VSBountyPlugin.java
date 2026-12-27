@@ -33,6 +33,11 @@ public final class VSBountyPlugin extends JavaPlugin {
         getLogger().info("VSBounty enabled.");
     }
 
+    @Override
+    public void onDisable() {
+        if (bountyManager != null) bountyManager.save();
+    }
+
     private boolean setupEconomy() {
         if (Bukkit.getPluginManager().getPlugin("Vault") == null) return false;
         RegisteredServiceProvider<Economy> registration = getServer().getServicesManager().getRegistration(Economy.class);
